@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aether Tree Studio</title>
+  <meta name="theme-color" content="#101217">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button id="menuBtn" class="btn" aria-label="Open menu">☰</button>
+    <span class="brand">AETHER TREE STUDIO</span>
+    <span id="badge" class="badge"></span>
+    <div class="tabs" role="tablist">
+      <button id="tabGraph" class="tab on" data-mode="graph" role="tab">Subjects</button>
+      <button id="tabStudio" class="tab" data-mode="studio" role="tab">Tree Studio</button>
+    </div>
+    <span class="grow"></span>
+    <span id="saveStatus" class="dim">Saved</span>
+    <button id="btnInspect" class="btn">Inspect</button>
+    <button id="btnBackup" class="btn">Backup</button>
+  </header>
+
+  <div class="main">
+
+    <!-- SIDEBAR: subjects (graph mode) or saved trees (studio mode) -->
+    <aside class="sidebar" id="sidebar">
+      <input id="searchInput" class="input" type="search" placeholder="Search units, formulas..." aria-label="Search">
+      <div class="row" style="margin:8px 0">
+        <button id="btnImpOnly" class="btn">★ Important only</button>
+      </div>
+      <div id="sidebarList" style="display:flex;flex-direction:column;gap:8px"></div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <section class="content">
+
+      <!-- Subjects view -->
+      <div id="graphView">
+        <div id="homeView" style="padding:16px"></div>
+        <div id="graphWrap" class="graph hidden">
+          <svg id="graphLines" class="graph-lines"></svg>
+          <div id="colRoot" class="col" style="width:200px"></div>
+          <div id="colUnits" class="col"></div>
+          <div id="colTopics" class="col"></div>
+        </div>
+      </div>
+
+      <!-- Tree Studio view -->
+      <div id="studioView" class="hidden" style="height:100%;display:none;flex-direction:column">
+        <div class="row" style="padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface)">
+          <select id="treeSelect" class="input" style="width:200px" aria-label="Choose tree"></select>
+          <button id="btnNewTree" class="btn">+ New tree</button>
+          <button id="btnAddBox" class="btn">+ Box</button>
+          <button id="btnAddCircle" class="btn">+ Circle</button>
+          <button id="btnUndo" class="btn" aria-label="Undo">↶</button>
+          <button id="btnRedo" class="btn" aria-label="Redo">↷</button>
+          <button id="btnTidy" class="btn">Tidy</button>
+          <button id="btnDeleteNode" class="btn danger" data-double-tap>Delete box</button>
+          <button id="btnExport" class="btn primary">Export</button>
+        </div>
+        <div id="viewport" class="viewport">
+          <div id="layer" class="layer">
+            <svg id="studioLines"></svg>
+            <div id="nodesLayer"></div>
+          </div>
+          <div class="row" style="position:absolute;right:12px;bottom:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 8px">
+            <button id="zoomOut" class="btn" aria-label="Zoom out">−</button>
+            <span id="zoomLabel" class="mono">100%</span>
+            <button id="zoomIn" class="btn" aria-label="Zoom in">+</button>
+            <button id="zoomReset" class="btn">Reset</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- INSPECTOR (side drawer, bottom sheet on phones) -->
+  <aside id="drawer" class="drawer" role="dialog" aria-label="Node inspector">
+    <div class="head">
+      <b id="inspSubtitle" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Select a node</b>
+      <button id="inspImp" class="btn">★</button>
+      <button id="inspClose" class="btn" aria-label="Close">✕</button>
+    </div>
+    <div class="body">
+      <div class="field"><label for="inspTitle">Title</label><input id="inspTitle" class="input" type="text"></div>
+      <div class="field"><label for="inspFormula">Formula</label><input id="inspFormula" class="input mono" type="text" placeholder="e.g. E = hν"></div>
+      <div class="field">
+        <label for="inspNotes">Notes</label>
+        <div id="inspNotesList" style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;margin-bottom:6px"></div>
+        <textarea id="inspNotes" class="input" placeholder="Write revision notes..."></textarea>
+        <div class="row end" style="margin-top:6px"><button id="inspSaveNote" class="btn primary">Save note</button></div>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Scripts load in this order: data, storage, studio, app. -->
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/studio.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // offline support (only works on https or localhost)
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>
