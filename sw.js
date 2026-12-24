@@ -1,6 +1,6 @@
 // Aether Tree Studio service worker: makes the app open offline.
 // Whenever you change any file, bump the version number below.
-const VERSION = 'aether-v1';
+const VERSION = 'aether-v2';
 
 const FILES = [
   './',
@@ -9,6 +9,7 @@ const FILES = [
   './css/app.css',
   './js/data.js',
   './js/storage.js',
+  './js/studio.js',
   './js/app.js'
 ];
 
